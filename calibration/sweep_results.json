@@ -1,0 +1,176 @@
+{
+  "n_per_config": 6,
+  "note": "fast confirmatory pass over the runnable configs (couple=on long-dwell + T=36 subsampled \u2014 their top-K DP gate metrics cost up to ~25s/seed; the go/no-go verdict is invariant to sample size); the CALIBRATION.md table rows are the n=20 pass",
+  "go_no_go_tripped": true,
+  "thresholds": {
+    "G_A_plausible_min": 100,
+    "G_B_gap_min": 0.02,
+    "sep_median_min": 0.08,
+    "pmin_trap_max": 0.4,
+    "mech_share_max": 0.5,
+    "reject_alarm": 0.4
+  },
+  "results": {
+    "default (shipped)": {
+      "config": {},
+      "metrics": {
+        "n": 6,
+        "naive_infeasible_rate": 1.0,
+        "naive_feas_subopt_rate": 0.0,
+        "naive_optimal_rate": 0.0,
+        "feas_subopt_median_premium": 0.0,
+        "ao_infeasible_rate": 0.5,
+        "ao_cause_counts": {
+          "pmin_trap": 0,
+          "init_min_down_residue": 3,
+          "mid_horizon": 0
+        },
+        "pmin_trap_share": 0.0,
+        "sep_opt_vs_merit_median": 0.9,
+        "sep_opt_vs_merit_mean": 0.9,
+        "sep_merit_vs_ao_median": -0.2,
+        "sep_merit_vs_ao_mean": -0.20000000001140886,
+        "sep_opt_vs_merit_feas_median": 0.0,
+        "sep_opt_vs_merit_infeas_median": 0.9,
+        "pvg_suboptimal_share": 1.0,
+        "max_mechanism_share": 0.5,
+        "mechanism_shares": {
+          "pmin_trap": 0.0,
+          "init_residue": 0.5,
+          "feas_subopt": 0.0
+        },
+        "plausible_median": 8.5,
+        "plausible_mean": 14.5,
+        "plausible_max": 47,
+        "disc_gap_median": 0.017669444108209056,
+        "disc_gap_mean": 0.029905958527320073,
+        "disc_gap_max": 0.08249766011498863,
+        "runnerup_count": 6,
+        "rejection_rate": 0.08
+      }
+    },
+    "valleys=2": {
+      "config": {
+        "n_valleys": 2
+      },
+      "metrics": {
+        "n": 6,
+        "naive_infeasible_rate": 1.0,
+        "naive_feas_subopt_rate": 0.0,
+        "naive_optimal_rate": 0.0,
+        "feas_subopt_median_premium": 0.0,
+        "ao_infeasible_rate": 0.5,
+        "ao_cause_counts": {
+          "pmin_trap": 0,
+          "init_min_down_residue": 3,
+          "mid_horizon": 0
+        },
+        "pmin_trap_share": 0.0,
+        "sep_opt_vs_merit_median": 0.9,
+        "sep_opt_vs_merit_mean": 0.9,
+        "sep_merit_vs_ao_median": -0.2,
+        "sep_merit_vs_ao_mean": -0.2,
+        "sep_opt_vs_merit_feas_median": 0.0,
+        "sep_opt_vs_merit_infeas_median": 0.9,
+        "pvg_suboptimal_share": 1.0,
+        "max_mechanism_share": 0.5,
+        "mechanism_shares": {
+          "pmin_trap": 0.0,
+          "init_residue": 0.5,
+          "feas_subopt": 0.0
+        },
+        "plausible_median": 5.0,
+        "plausible_mean": 10.5,
+        "plausible_max": 38,
+        "disc_gap_median": 0.02848136771736382,
+        "disc_gap_mean": 0.03808430394417433,
+        "disc_gap_max": 0.08249766011498863,
+        "runnerup_count": 6,
+        "rejection_rate": 0.08
+      }
+    },
+    "valleys=3": {
+      "config": {
+        "n_valleys": 3
+      },
+      "metrics": {
+        "n": 6,
+        "naive_infeasible_rate": 1.0,
+        "naive_feas_subopt_rate": 0.0,
+        "naive_optimal_rate": 0.0,
+        "feas_subopt_median_premium": 0.0,
+        "ao_infeasible_rate": 0.5,
+        "ao_cause_counts": {
+          "pmin_trap": 0,
+          "init_min_down_residue": 3,
+          "mid_horizon": 0
+        },
+        "pmin_trap_share": 0.0,
+        "sep_opt_vs_merit_median": 0.9,
+        "sep_opt_vs_merit_mean": 0.9,
+        "sep_merit_vs_ao_median": -0.2,
+        "sep_merit_vs_ao_mean": -0.20000000001150522,
+        "sep_opt_vs_merit_feas_median": 0.0,
+        "sep_opt_vs_merit_infeas_median": 0.9,
+        "pvg_suboptimal_share": 1.0,
+        "max_mechanism_share": 0.5,
+        "mechanism_shares": {
+          "pmin_trap": 0.0,
+          "init_residue": 0.5,
+          "feas_subopt": 0.0
+        },
+        "plausible_median": 10.5,
+        "plausible_mean": 15.166666666666666,
+        "plausible_max": 47,
+        "disc_gap_median": 0.015097791798107257,
+        "disc_gap_mean": 0.027373022504275334,
+        "disc_gap_max": 0.07244334859692379,
+        "runnerup_count": 6,
+        "rejection_rate": 0.08
+      }
+    },
+    "couple=off": {
+      "config": {
+        "coupling_dwell": [
+          1,
+          3
+        ]
+      },
+      "metrics": {
+        "n": 6,
+        "naive_infeasible_rate": 0.8333333333333334,
+        "naive_feas_subopt_rate": 0.0,
+        "naive_optimal_rate": 0.16666666666666666,
+        "feas_subopt_median_premium": 0.0,
+        "ao_infeasible_rate": 0.6666666666666666,
+        "ao_cause_counts": {
+          "pmin_trap": 0,
+          "init_min_down_residue": 4,
+          "mid_horizon": 0
+        },
+        "pmin_trap_share": 0.0,
+        "sep_opt_vs_merit_median": 0.9,
+        "sep_opt_vs_merit_mean": 0.75,
+        "sep_merit_vs_ao_median": 0.0,
+        "sep_merit_vs_ao_mean": 0.016666666666666663,
+        "sep_opt_vs_merit_feas_median": 0.0,
+        "sep_opt_vs_merit_infeas_median": 0.9,
+        "pvg_suboptimal_share": 1.0,
+        "max_mechanism_share": 0.8,
+        "mechanism_shares": {
+          "pmin_trap": 0.0,
+          "init_residue": 0.8,
+          "feas_subopt": 0.0
+        },
+        "plausible_median": 8.0,
+        "plausible_mean": 8.666666666666666,
+        "plausible_max": 18,
+        "disc_gap_median": 0.022989465366496216,
+        "disc_gap_mean": 0.03313702612775634,
+        "disc_gap_max": 0.09229681978798586,
+        "runnerup_count": 6,
+        "rejection_rate": 0.0
+      }
+    }
+  }
+}

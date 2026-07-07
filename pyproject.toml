@@ -1,0 +1,40 @@
+[project]
+name = "unit-commitment-lite"
+version = "0.1.0"
+description = "Day-ahead binary unit-commitment RL environment: choose the T-by-G ON/OFF schedule that serves an hourly load at minimum total cost (energy + start cost + no-load) under min-up/min-down automaton constraints and the minimum-generation (Pmin) trap; committed units are dispatched by closed-form merit fill so total cost is an exact integer. Ground truth is a scipy/HiGHS MILP (mip_rel_gap=0) cross-checked by an INDEPENDENT, pure-numpy exhaustive joint-automaton DP whose Bellman minimum equals C* by construction — zero extra dependencies, exact-integer certificates (no tolerance surface anywhere)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "JWilksBooth" }]
+license = { text = "MIT" }
+keywords = [
+    "reinforcement-learning", "rl-environment", "verifiers", "power-systems",
+    "unit-commitment", "optimization", "milp", "scheduling", "verifiable-rewards",
+]
+tags = ["single-turn", "power-systems", "optimization", "scheduling", "train", "eval"]
+# scipy>=1.11 is a HARD floor: scipy 1.10's bundled HiGHS crashes natively
+# (0xC0000409) on some of this env's dense UC MILPs — a captured reproducer
+# exists; scipy 1.15.3 validated clean on 200/200. See CALIBRATION.md.
+dependencies = ["numpy", "scipy>=1.11", "verifiers>=0.1.14", "datasets"]
+
+# NO optional [validate] extra by design. The dual-solver cross-check
+# (xcheck.py) is a hand-rolled PURE-NUMPY exhaustive DP that imports nothing
+# beyond numpy + stdlib — so reproducing the ground-truth validation needs the
+# base deps and NOTHING more. This is the selling point vs the siblings
+# (bimanual needs an ortools [validate] extra; dcopf-grid-verifiers needs
+# pandapower). The zero-extra-dependency story is enforced by the dependency-
+# audit gate (tests/test_validation.py gate 16) and is load-bearing evidence
+# for the numpy+scipy bounty.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+include = ["unit_commitment_lite.py", "pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+include = ["unit_commitment_lite.py"]
+
+[tool.verifiers.eval]
+num_examples = 50
+rollouts_per_example = 1
