@@ -163,8 +163,34 @@ role vs the vertical's already-saturated control (economic-dispatch) is
 **feasibility reasoning**: the min-up/min-down automaton and the Pmin trap are a
 feasibility trap economic-dispatch has no analog for. Real headroom moves to
 v0.2. This verdict was written from the free DP-computed gates *before* any billed
-baseline — no frontier dollars were chased on knob-fiddling. `OPTIMALITY_K` (the
-`exp(-k)` decay) is provisional pending that baseline, which has not been run.
+baseline — no frontier dollars were chased on knob-fiddling.
+
+## Baseline
+
+Haiku 4.5, 50 examples, 1 rollout each, `--max-tokens 16000` (reproduce with
+the `vf-eval` line below):
+
+| Metric | Haiku 4.5 |
+|---|---|
+| Mean reward | **0.253** |
+| Format | 1.000 |
+| Feasibility | 0.320 |
+| Optimality | 0.051 |
+| Truncated | 0 / 50 (mean output 1.7k tokens) |
+
+The failure shape is exactly the designed one: the ~120-token binary matrix
+parses perfectly every time (format 1.0 — the smallest answer surface in the
+portfolio), and the model fails on **commitment logic** — 68% of its schedules
+violate a min-up/min-down residue or commit an unserviceable set. This extends
+the vertical's weak-model ladder (economic-dispatch 0.861 → dcopf 0.520 →
+multiperiod 0.242 → this env 0.253) with the failure always on
+physics/feasibility, never parsing. No frontier (Opus-class) baseline is
+published: the free enumerability gate above predicts saturation, and paying to
+confirm a measured verdict is not this portfolio's style — if one is run later,
+expect near-saturation on completion. `OPTIMALITY_K` (the `exp(-k)` decay)
+remains analytically pinned; the Haiku run barely exercises it (feasibility
+failures dominate), so a graded-band calibration would require a mid-tier model
+population this env, by measurement, does not discriminate.
 
 ## Usage
 
@@ -206,7 +232,9 @@ env = vf.load_environment("unit-commitment-lite", num_examples=300)
 - **`mip_rel_gap = 0` is pinned, not precautionary.** HiGHS's 1e-4 default returns
   a within-tolerance suboptimal incumbent (a captured seed is off by 1800 on a
   ~28.6M objective, inside the default tolerance) — a FALSE certificate if trusted.
-- **`OPTIMALITY_K` is provisional** pending a billed baseline (none has run).
+- **`OPTIMALITY_K` is analytically pinned** (see Baseline — the measured Haiku
+  run barely exercises the graded band, and the enumerability gate predicts
+  frontier saturation, so there is no model population to sweep it against).
 
 ## Roadmap
 
